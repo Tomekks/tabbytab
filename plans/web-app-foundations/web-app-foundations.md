@@ -9,7 +9,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 ### Part 1: security update (own pull request, live first)
 - [x] 1.1 Update `next` and `eslint-config-next` to 16.5.3 or newer 16.x; update `sharp`, `ws`, `semver`, `source-map-js` inside the lockfile. No forced major updates. Done when `npm audit --omit=dev` shows 0 high and 0 critical, and anything left is listed here. Result (2026-12-27): `next` 16.5.3; `npm audit --omit=dev` shows 0 of any level, nothing left
 - [x] 1.2 Fix the two sometimes-failing browser tests (see Notes). Done when the whole browser suite passes 3 times in a row with 4 workers
-- [ ] 1.3 Open the pull request; the owner checks the preview and merges. Say which open Dependabot pull requests it makes unnecessary (likely sharp #5, ws #3); the owner closes them
+- [x] 1.3 Open the pull request; the owner checks the preview and merges. Say which open Dependabot pull requests it makes unnecessary (likely sharp #5, ws #3); the owner closes them. Result (2026-12-27): merged as #7 and live; #5 and #3 are not needed any more
 
 ### Part 2: lighter Fretboard (own pull request)
 - [ ] 2.1 Remove leftovers of the retired `SongTabs` from `SheetDiagram` and `FretboardDiagram`: `bordered`, `showHeader`, `showCaption`, the local orientation fallback and the in-view toggle. Update both RULES files. Nothing visible changes
