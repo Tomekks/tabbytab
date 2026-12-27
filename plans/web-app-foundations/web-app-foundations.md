@@ -7,7 +7,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 ## Tasks
 
 ### Part 1: security update (own pull request, live first)
-- [ ] 1.1 Update `next` and `eslint-config-next` to 16.5.3 or newer 16.x; update `sharp`, `ws`, `semver`, `source-map-js` inside the lockfile. No forced major updates. Done when `npm audit --omit=dev` shows 0 high and 0 critical, and anything left is listed here
+- [x] 1.1 Update `next` and `eslint-config-next` to 16.5.3 or newer 16.x; update `sharp`, `ws`, `semver`, `source-map-js` inside the lockfile. No forced major updates. Done when `npm audit --omit=dev` shows 0 high and 0 critical, and anything left is listed here. Result (2026-12-27): `next` 16.5.3; `npm audit --omit=dev` shows 0 of any level, nothing left
 - [ ] 1.2 Fix the two sometimes-failing browser tests (see Notes). Done when the whole browser suite passes 3 times in a row with 4 workers
 - [ ] 1.3 Open the pull request; the owner checks the preview and merges. Say which open Dependabot pull requests it makes unnecessary (likely sharp #5, ws #3); the owner closes them
 
