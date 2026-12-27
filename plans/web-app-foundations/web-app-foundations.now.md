@@ -1,8 +1,8 @@
 NOW web-app-foundations
-branch: Tomekks/web-app-lighter-fretboard
-last commit: a7e87d8 plans: web-app-foundations note
-changed: app/_components/DetailToolbar.tsx, app/_components/DiagramViewport.tsx, app/_components/StudioTabs.tsx, components/FretboardDiagram.RULES.md, components/FretboardDiagram.tsx, components/SheetDiagram.RULES.md (+4 more)
-next task: - [ ] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges
-next action: Task 2.4: owner tries #8 preview (Friction, Fretboard, Play) and merges, then part 3. Optional: owner merges Dependabot #4 and #2
+branch: Tomekks/web-app-space-for-sections
+last commit: 3594448 plans: web-app-foundations part 2 merged, part 3 notes
+changed: plans/web-app-foundations/web-app-foundations.md, plans/web-app-foundations/web-app-foundations.now.md
+next task: - [ ] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other
+next action: Task 3.1: take before pictures, then one list of views in its own file; read the plan's Notes first
 gotcha: never merge pull requests; the owner does. git push is denied for agents
-gotcha: Fretboard at 32 ms per step was accepted; #5, #3, #1 closed 2026-12-27
+gotcha: no online previews; owner tries on local port 3117. Deploy of #8 from .context/tmp/live was handed to the owner
