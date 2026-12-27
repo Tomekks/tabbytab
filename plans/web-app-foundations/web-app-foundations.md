@@ -15,7 +15,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - [x] 2.1 Remove leftovers of the retired `SongTabs` from `SheetDiagram` and `FretboardDiagram`: `bordered`, `showHeader`, `showCaption`, the local orientation fallback and the in-view toggle. Update both RULES files. Nothing visible changes
 - [x] 2.2 Fretboard redraws only fretboards whose highlight or loop state changed: group notes once per song, make `Segment` memoized, give it a stable ref callback. Auto-scroll keeps working
 - [x] 2.3 Measure with `perf.mjs` (see Notes). Pass: Fretboard under 25 ms per step at 4x slowdown, and no long tasks in 4 s of playback. If it misses, stop and ask the owner; do not start skipping off-screen fretboards. Result (2026-12-27): 32 ms per step (was 109.9 the same day; Sheet 25.5), 0 long tasks in playback (was 23). Missed the 25 ms target; the owner accepted it
-- [ ] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges
+- [x] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges. Result (2026-12-27): merged as #8 (`516af12`); putting it live is the owner's step
 
 ### Part 3: space for sections (own pull request)
 - [ ] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other in a circle. Adding a view means one new component and one list entry
@@ -65,3 +65,10 @@ Title: "This page isn't loading". Text: "Try again in a moment." Button: "Try ag
 - Speed before: Fretboard 108.9 ms and Sheet 24.4 ms per step at 4x slowdown.
 - `useThemeMode` starts dark on purpose, so server and browser agree. An early script must keep that agreement; the theme button must also show the right icon.
 - Next.js changes between versions: read `node_modules/next/dist/docs/` before writing the error page.
+- Part 3 is on branch `Tomekks/web-app-space-for-sections`, cut from `516af12`. No part 3 code written yet (2026-12-27).
+- Before the first code change, build and take the "before" pictures (Sheet, Fretboard, Ascii; light and dark; 1280 and 375 px).
+- Local server: `node_modules/.bin/next start --hostname 127.0.0.1 --port 3117` (`npx next start -H` failed with "unknown option"). There are no online previews: `vercel.json` turns them off, so the owner tries things on this local address.
+- Going live: `.context/tmp/live` is a clean copy of `516af12` with the Vercel link. The owner deploys from there, not from `~/Projects/TabbyTab/web-app`, whose `main` has 2 commits that are not on GitHub (icons, workbench theme).
+- 3.6: in Next.js 16.5 the error page receives `error` and `retry` (`file-conventions/error.md`).
+- 3.7: use an early script in `<head>` plus `suppressHydrationWarning` on `<html>` (`guides/preventing-flash-before-hydration.md`). `useThemeMode` writes its "dark" starting value to the page and to storage on mount; that must not overwrite the early script's choice.
+- The dark-theme test in `e2e/theme-toggle.spec.ts` looks for buttons "Light mode" and "Dark mode"; the real labels are "Switch to light mode" and "Switch to dark mode" (matches by part of the name).
