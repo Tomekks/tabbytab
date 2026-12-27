@@ -15,16 +15,16 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - [x] 2.1 Remove leftovers of the retired `SongTabs` from `SheetDiagram` and `FretboardDiagram`: `bordered`, `showHeader`, `showCaption`, the local orientation fallback and the in-view toggle. Update both RULES files. Nothing visible changes
 - [x] 2.2 Fretboard redraws only fretboards whose highlight or loop state changed: group notes once per song, make `Segment` memoized, give it a stable ref callback. Auto-scroll keeps working
 - [x] 2.3 Measure with `perf.mjs` (see Notes). Pass: Fretboard under 25 ms per step at 4x slowdown, and no long tasks in 4 s of playback. If it misses, stop and ask the owner; do not start skipping off-screen fretboards. Result (2026-12-27): 32 ms per step (was 109.9 the same day; Sheet 25.5), 0 long tasks in playback (was 23). Missed the 25 ms target; the owner accepted it
-- [ ] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges
+- [x] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges. Result (2026-12-27): merged as #8 (`516af12`); putting it live is the owner's step
 
 ### Part 3: space for sections (own pull request)
-- [ ] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other in a circle. Adding a view means one new component and one list entry
-- [ ] 3.2 Move the single-fretboard drawing out of `FretboardDiagram` into its own component that knows nothing about songs, steps or playback, so Exercises can reuse it
-- [ ] 3.3 Put song-only files in one folder and shared page-frame files in another. The top bar receives its list button label and shortcut hints instead of assuming songs; the label stays "Songs"
-- [ ] 3.4 Move Songs to `/songs`. `/` forwards there, keeping `?song=`; `/songs/<id>` and `/studio` land on the right song or list in one step. Song links in the sidebar use the new address. Browser tests cover every old address
-- [ ] 3.5 Use the shared note grouping in `renderTab.ts` instead of its own copy
-- [ ] 3.6 Error page with a retry button, using the wording below. Checked by running with an unreachable database address
-- [ ] 3.7 No dark flash for light mode: set the theme before the first paint. Browser test: with a light system setting, the first painted theme is light; no console errors
+- [x] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other in a circle. Adding a view means one new component and one list entry. Result (2026-12-27): the list is `app/_components/views.ts`; verify passes, browser tests 47 of 47, pictures unchanged
+- [x] 3.2 Move the single-fretboard drawing out of `FretboardDiagram` into its own component that knows nothing about songs, steps or playback, so Exercises can reuse it
+- [x] 3.3 Put song-only files in one folder and shared page-frame files in another. The top bar receives its list button label and shortcut hints instead of assuming songs; the label stays "Songs". Result (2026-12-27): `app/_components/songs/` and `app/_components/shell/`; the page passes the label and hints to the top bar; verify passes, browser tests 47 of 47, pictures unchanged
+- [x] 3.4 Move Songs to `/songs`. `/` forwards there, keeping `?song=`; `/songs/<id>` and `/studio` land on the right song or list in one step. Song links in the sidebar use the new address. Browser tests cover every old address. Result (2026-12-27): the page is `app/songs/page.tsx`; old addresses forward once each from `next.config.ts` (temporary, so `/` can later be Exercises)
+- [x] 3.5 Use the shared note grouping in `renderTab.ts` instead of its own copy. Result (2026-12-27): same ASCII output as before on 2000 random note lists; verify:full passes, unit 69 of 69
+- [x] 3.6 Error page with a retry button, using the wording below. Checked by running with an unreachable database address. Result (2026-12-27): `app/error.tsx`; with an unreachable database it shows at 1280 and 375 px, light and dark, and the button asks the server again
+- [x] 3.7 No dark flash for light mode: set the theme before the first paint. Browser test: with a light system setting, the first painted theme is light; no console errors. Result (2026-12-27): `lib/themeScript.ts` runs in `<head>`; `useThemeMode` reads the theme from `<html>` and no longer writes on load; verify:full passes, browser tests 57 of 57, pictures unchanged
 - [ ] 3.8 Open the pull request; the owner looks at the preview and merges
 
 ## Asking the owner
@@ -65,3 +65,11 @@ Title: "This page isn't loading". Text: "Try again in a moment." Button: "Try ag
 - Speed before: Fretboard 108.9 ms and Sheet 24.4 ms per step at 4x slowdown.
 - `useThemeMode` starts dark on purpose, so server and browser agree. An early script must keep that agreement; the theme button must also show the right icon.
 - Next.js changes between versions: read `node_modules/next/dist/docs/` before writing the error page.
+- Part 3 is on branch `Tomekks/web-app-space-for-sections`, cut from `516af12`. No part 3 code written yet (2026-12-27).
+- Before the first code change, build and take the "before" pictures (Sheet, Fretboard, Ascii; light and dark; 1280 and 375 px).
+- Local server: `node_modules/.bin/next start --hostname 127.0.0.1 --port 3117` (`npx next start -H` failed with "unknown option"). There are no online previews: `vercel.json` turns them off, so the owner tries things on this local address.
+- Going live: `.context/tmp/live` is a clean copy of `516af12` with the Vercel link. The owner deploys from there, not from `~/Projects/TabbyTab/web-app`, whose `main` has 2 commits that are not on GitHub (icons, workbench theme).
+- 3.6: in Next.js 16.5 the error page receives `error` and `retry` (`file-conventions/error.md`).
+- 3.7: use an early script in `<head>` plus `suppressHydrationWarning` on `<html>` (`guides/preventing-flash-before-hydration.md`). `useThemeMode` writes its "dark" starting value to the page and to storage on mount; that must not overwrite the early script's choice.
+- The dark-theme test in `e2e/theme-toggle.spec.ts` looks for buttons "Light mode" and "Dark mode"; the real labels are "Switch to light mode" and "Switch to dark mode" (matches by part of the name).
+- Picture checks: `.context/tmp/shots.mjs <dir>` then `.context/tmp/diff.mjs <before> <after>`; "before" set for part 3 is `.context/tmp/before`. Differences of 1-2 shades in the light pictures come and go between runs of the same build.

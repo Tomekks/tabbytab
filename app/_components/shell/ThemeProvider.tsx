@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { useThemeMode, type ThemeMode } from "../../hooks/useThemeMode";
+import { useThemeMode, type ThemeMode } from "../../../hooks/useThemeMode";
 
 const ThemeContext = createContext<{ mode: ThemeMode; toggle: () => void } | null>(null);
 

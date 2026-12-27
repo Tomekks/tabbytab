@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { SongListRow, type SongListItem } from "./SongListRow";
-import { useDrawer, DRAWER_ID } from "./DrawerContext";
+import { useDrawer, DRAWER_ID } from "../shell/DrawerContext";
 
 // Sidebar-owned chrome (spec 5): the desktop <nav> below carries the exact
 // classes and width the app shell used to own (moved verbatim -- desktop

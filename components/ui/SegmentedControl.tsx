@@ -17,7 +17,7 @@ const DISABLED = "disabled:opacity-[var(--state-disabled-opacity)] disabled:curs
 const MUTED_TEXT =
   "text-[color-mix(in_srgb,var(--foreground)_var(--state-muted-text-opacity),transparent)] hover:text-[color-mix(in_srgb,var(--foreground)_var(--state-muted-text-hover-opacity),transparent)]";
 
-// Tablist structure generalizes app/app/_components/TabSelector.tsx (same
+// Tablist structure generalizes app/app/_components/songs/TabSelector.tsx (same
 // role="tablist"/aria-selected approach). Arrow-key navigation here is new:
 // TabSelector doesn't have it, and stays as-is per the permanent-coexistence
 // decision — this comment marks that as deliberate, not an oversight.

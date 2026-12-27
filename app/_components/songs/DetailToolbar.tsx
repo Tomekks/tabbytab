@@ -9,8 +9,9 @@ import {
 } from "@/components/MetronomeControls";
 import { StringOrientationToggle } from "@/components/StringOrientationToggle";
 import type { LoopRange } from "@/hooks/useMetronome";
-import type { Tab } from "./StudioTabs";
-import { TABS } from "./StudioTabs";
+import { VIEWS, type Tab } from "./views";
+
+const TABS = VIEWS.map((view) => view.name);
 
 // TabSelector and the transport rows are permanent siblings here, both always
 // mounted regardless of which tab is active -- this is the fix for the bug

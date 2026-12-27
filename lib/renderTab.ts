@@ -4,19 +4,15 @@
 // (notes sharing the same startTimeSec) stacked in one column, no timing
 // shown (order is what matters, per DECISIONS.md).
 
+import { groupNotesByStep } from "./tabNotation";
+
 type Note = { string: number; fret: number; startTimeSec: number; durationSec: number };
 
 const STRING_LABELS_HIGH_FIRST = ["e", "B", "G", "D", "A", "E"]; // display order: thin/high on top
 const STEPS_PER_ROW = 20;
 
 export function renderAsciiTab(notes: Note[], nStrings = 6): string {
-  const byTime = new Map<number, Note[]>();
-  for (const note of notes) {
-    const group = byTime.get(note.startTimeSec) ?? [];
-    group.push(note);
-    byTime.set(note.startTimeSec, group);
-  }
-  const steps = [...byTime.entries()].sort((a, b) => a[0] - b[0]).map(([, group]) => group);
+  const steps = groupNotesByStep(notes);
 
   const rows: string[] = [];
   for (let rowStart = 0; rowStart < steps.length; rowStart += STEPS_PER_ROW) {

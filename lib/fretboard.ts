@@ -1,4 +1,4 @@
-// Fretboard-specific pure logic for FretboardDiagram.tsx. The grouping/
+// Fretboard-specific pure logic for Fretboard.tsx. The grouping/
 // naming helpers this used to also hold (pitchClassName, groupNotesByStep,
 // getDisplayRow) moved to tabNotation.ts once SheetDiagram.tsx needed the
 // same ones -- this file now holds only what's actually specific to drawing
