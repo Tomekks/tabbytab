@@ -1,8 +1,8 @@
 NOW web-app-foundations
 branch: Tomekks/web-app-space-for-sections
-last commit: 3594448 plans: web-app-foundations part 2 merged, part 3 notes
-changed: plans/web-app-foundations/web-app-foundations.md, plans/web-app-foundations/web-app-foundations.now.md
-next task: - [ ] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other
-next action: Task 3.1: take before pictures, then one list of views in its own file; read the plan's Notes first
-gotcha: never merge pull requests; the owner does. git push is denied for agents
-gotcha: no online previews; owner tries on local port 3117. Deploy of #8 from .context/tmp/live was handed to the owner
+last commit: ba842bd One list of song views, no more circular imports
+changed: app/_components/DetailToolbar.tsx, app/_components/DiagramViewport.tsx, app/_components/StudioTabs.tsx, app/_components/views.ts, plans/web-app-foundations/web-app-foundations.md, plans/web-app-foundations/web-app-foundations.now.md (+1 more)
+next task: - [ ] 3.2 Move the single-fretboard drawing out of `FretboardDiagram` into its own component that knows nothing about songs, steps or playback, so Exercises can
+next action: Task 3.2: move the single-fretboard drawing into its own component; compare pictures with .context/tmp/before (see plan Notes)
+gotcha: never merge or push to main; the owner merges part 3 as one PR (chose 'Not yet' after 3.1)
+gotcha: slow commands: run independent checks at the same time, keep scripts near a minute
