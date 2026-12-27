@@ -20,7 +20,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 ### Part 3: space for sections (own pull request)
 - [x] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other in a circle. Adding a view means one new component and one list entry. Result (2026-12-27): the list is `app/_components/views.ts`; verify passes, browser tests 47 of 47, pictures unchanged
 - [x] 3.2 Move the single-fretboard drawing out of `FretboardDiagram` into its own component that knows nothing about songs, steps or playback, so Exercises can reuse it
-- [ ] 3.3 Put song-only files in one folder and shared page-frame files in another. The top bar receives its list button label and shortcut hints instead of assuming songs; the label stays "Songs"
+- [x] 3.3 Put song-only files in one folder and shared page-frame files in another. The top bar receives its list button label and shortcut hints instead of assuming songs; the label stays "Songs". Result (2026-12-27): `app/_components/songs/` and `app/_components/shell/`; the page passes the label and hints to the top bar; verify passes, browser tests 47 of 47, pictures unchanged
 - [ ] 3.4 Move Songs to `/songs`. `/` forwards there, keeping `?song=`; `/songs/<id>` and `/studio` land on the right song or list in one step. Song links in the sidebar use the new address. Browser tests cover every old address
 - [ ] 3.5 Use the shared note grouping in `renderTab.ts` instead of its own copy
 - [ ] 3.6 Error page with a retry button, using the wording below. Checked by running with an unreachable database address

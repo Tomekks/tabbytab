@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { TrackedLink } from "./TrackedLink";
+import { TrackedLink } from "../shell/TrackedLink";
 import type { songs } from "@/db/schema";
 
 export type SongListItem = Pick<typeof songs.$inferSelect, "id" | "title" | "artist" | "tempoBpm"> & {

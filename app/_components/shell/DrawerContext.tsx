@@ -51,7 +51,7 @@ export function useDrawer(): DrawerContextValue {
 // ghost variant (2026-09-25 IconButton migration): no fill, icon only --
 // distinct from the transport bar's secondary (gray-filled) tier, since this
 // sits in the header rather than a toolbar row.
-export function HeaderSongsButton() {
+export function HeaderListButton({ label }: { label: string }) {
   const { open, openDrawer, toggleRef } = useDrawer();
   return (
     <IconButton
@@ -61,7 +61,7 @@ export function HeaderSongsButton() {
       onClick={openDrawer}
       aria-expanded={open}
       aria-controls={DRAWER_ID}
-      aria-label="Songs"
+      aria-label={label}
       data-umami-event="open-songs-drawer"
       className="md:hidden"
     />

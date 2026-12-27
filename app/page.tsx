@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import { getSongList } from "@/lib/songs";
-import { StudioShell } from "./_components/StudioShell";
-import { SongListSidebar } from "./_components/SongListSidebar";
-import { SongDetail, SongDetailSkeleton } from "./_components/SongDetail";
+import { StudioShell } from "./_components/shell/StudioShell";
+import { SongListSidebar } from "./_components/songs/SongListSidebar";
+import { SongDetail, SongDetailSkeleton } from "./_components/songs/SongDetail";
+import { SONG_SHORTCUT_HINTS } from "./_components/songs/shortcutHints";
 
 // Dynamic per request (searchParams-based selection), but data comes from
 // short-lived caches (docs/plans/specs/song-list-cache.md,
@@ -39,6 +40,8 @@ export default async function HomePage({
   // route-level loading.tsx -- that would blank the sidebar too.
   return (
     <StudioShell
+      listLabel="Songs"
+      shortcutHints={SONG_SHORTCUT_HINTS}
       sidebar={<SongListSidebar songs={list.map((s) => ({ ...s, coverArtUrl: s.coverArtUrl ?? undefined, spotifyArtist: s.spotifyArtist ?? undefined }))} selectedId={selectedId} />}
       detail={
         <Suspense fallback={<SongDetailSkeleton />}>

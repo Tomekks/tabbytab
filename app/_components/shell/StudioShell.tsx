@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AppHeader } from "./AppHeader";
+import type { ShortcutHint } from "./KeyboardShortcutsHint";
 import { DrawerProvider } from "./DrawerContext";
 
 // The whole app is a fixed-viewport shell: outer overflow-hidden is what guarantees
@@ -13,11 +14,21 @@ import { DrawerProvider } from "./DrawerContext";
 // Drawer state (spec 8d): exactly one DrawerProvider wraps the existing slots.
 // The shell stays a server component -- the provider is the client boundary,
 // and the header/sidebar render their client islands inside it.
-export function StudioShell({ sidebar, detail }: { sidebar: ReactNode; detail: ReactNode }) {
+export function StudioShell({
+  listLabel,
+  shortcutHints,
+  sidebar,
+  detail,
+}: {
+  listLabel: string;
+  shortcutHints: ShortcutHint[];
+  sidebar: ReactNode;
+  detail: ReactNode;
+}) {
   return (
     <DrawerProvider>
       <div className="h-dvh w-full overflow-hidden flex flex-col bg-background text-foreground">
-        <AppHeader />
+        <AppHeader listLabel={listLabel} shortcutHints={shortcutHints} />
         <div className="flex-1 min-h-0 w-full overflow-hidden flex">
           {sidebar}
           <div data-testid="detail-column" className="flex-1 h-full min-w-0 overflow-hidden flex flex-col min-h-0">{detail}</div>
