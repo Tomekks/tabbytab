@@ -59,8 +59,7 @@ export function intersectLoopRangeWithSystem(
 /**
  * Groups notes into playback-order steps: everything sharing a startTimeSec
  * is one step (a single note, or a chord if several strings ring at once).
- * Same grouping convention as renderAsciiTab.ts's byTime map -- a step here
- * is exactly one column there. Order is sorted by time; within a step,
+ * renderAsciiTab (renderTab.ts) draws one column per step. Order is sorted by time; within a step,
  * original note order is preserved.
  */
 // Shared by groupNotesByStep and getStepOnsetTimes below so both derive from
