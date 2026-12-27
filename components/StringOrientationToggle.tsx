@@ -3,11 +3,8 @@
 import { ArrowUpDown } from "lucide-react";
 import { IconButton } from "@/components/ui";
 
-// Shared by SheetDiagram and FretboardDiagram (2026-09-10) -- both views need
-// the exact same "flip which end is on top" control, and it should look
-// identical in both places rather than two independently-styled buttons that
-// happen to say similar things. Extracted the same way tabNotation.ts's
-// helpers were: once a second component needed it, not before.
+// The "flip which end is on top" control for both diagrams; DetailToolbar
+// renders the only instance.
 //
 // No visual "active" color (2026-09-25 IconButton migration) -- unlike Play
 // and Volume, this control's icon never changes and its background never

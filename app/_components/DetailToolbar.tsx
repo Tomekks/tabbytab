@@ -70,9 +70,7 @@ export function DetailToolbar({
   onToggleSound: () => void;
   // Spec 7: the single orientation control -- always mounted on every tab
   // (Sheet, Fretboard, Ascii), owned by StudioTabs as persisted global state.
-  // SheetDiagram and FretboardDiagram both follow it and suppress their own
-  // in-view toggles when controlled -- see StudioTabs.tsx and
-  // DiagramViewport.tsx.
+  // SheetDiagram and FretboardDiagram both follow it.
   highOnTop: boolean;
   onToggleHighOnTop: () => void;
   // Loop range creation is Sheet-only (2026-09-10 drag-to-select, see

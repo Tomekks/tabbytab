@@ -39,7 +39,6 @@ import {
   type TimedNote,
 } from "@/lib/tabNotation";
 import type { LoopRange } from "@/hooks/useMetronome";
-import { StringOrientationToggle } from "./StringOrientationToggle";
 
 const DEFAULT_STEPS_PER_LINE = 16;
 const STEP_WIDTH = 120;
@@ -209,99 +208,22 @@ function System({
   );
 }
 
-// Extracted from SheetDiagram itself so that component's own complexity stays
-// under the lint ceiling -- this row's two independent conditionals (header
-// visibility, toggle label) belong together but don't need to live inline.
-// The flip toggle is independent of showHeader -- callers that hide the
-// "Sheet"/tempo header (their own song header already shows tempo, see
-// SheetDiagram's showHeader doc comment) still get this control, just
-// without the rest of the row.
-function SheetControls({
-  showHeader,
-  tempoBpm,
-  highOnTop,
-  onToggleHighOnTop,
-  showOrientationToggle,
-  loopRange,
-  onClearLoop,
-}: {
-  showHeader: boolean;
-  tempoBpm: number;
-  highOnTop: boolean;
-  onToggleHighOnTop: () => void;
-  // False when the caller (DiagramViewport, via StudioTabs) renders this
-  // toggle itself, next to the "Note sound" button in DetailToolbar instead
-  // -- see StudioTabs.tsx. SongTabs.tsx's bordered card still shows it here.
-  showOrientationToggle: boolean;
-  loopRange: LoopRange | null;
-  onClearLoop: () => void;
-}) {
-  return (
-    <div className="flex items-center justify-between mb-4">
-      {showHeader ? (
-        <div className="flex items-center gap-3">
-          <h2 className="text-sm font-semibold" style={{ opacity: 0.8 }}>Sheet</h2>
-          <span className="text-xs font-mono" style={{ opacity: 0.55 }}>♩ = {Math.round(tempoBpm)}</span>
-        </div>
-      ) : (
-        <span />
-      )}
-      <div className="flex items-center gap-3">
-        {/* Suppressed here in the same cases as the orientation toggle below
-            (/studio's controlled usage) -- DetailToolbar renders this pill
-            itself, before the Reset button, instead -- see StudioTabs.tsx. */}
-        {showOrientationToggle && loopRange && (
-          <button
-            onClick={onClearLoop}
-            className="text-xs font-mono px-2 py-1 rounded-full"
-            style={{ background: "color-mix(in srgb, var(--color-accent) 18%, transparent)" }}
-            title="Clear loop"
-          >
-            Loop: steps {loopRange.start + 1}–{loopRange.end + 1} ✕
-          </button>
-        )}
-        {showOrientationToggle && <StringOrientationToggle highOnTop={highOnTop} onToggle={onToggleHighOnTop} />}
-      </div>
-    </div>
-  );
-}
-
 export function SheetDiagram({
   notes,
   tuning,
-  tempoBpm,
   currentStep = null,
   loopRange = null,
   onSetLoopRange,
-  bordered = true,
-  showHeader = true,
-  showCaption = true,
-  highOnTop: highOnTopProp,
-  onToggleHighOnTop: onToggleHighOnTopProp,
+  highOnTop,
 }: {
   notes: TimedNote[];
   tuning: number[];
-  tempoBpm: number;
   currentStep?: number | null;
   // Drag-to-select loop range (2026-09-10) -- see SheetDiagram.RULES.md rule
   // 10. Owned by useMetronome (a timing concern), read/written here.
   loopRange?: LoopRange | null;
   onSetLoopRange?: (range: LoopRange | null) => void;
-  // The three below default to this component's original look (a bordered
-  // card with its own "Sheet"/tempo header and a caption) so every existing
-  // caller (SongTabs.tsx) is pixel-unchanged. /studio's DiagramViewport.tsx
-  // opts out of all three -- its own song header already shows the tempo,
-  // and the outer card/label is redundant once this is the only thing in
-  // the tab's scroll region.
-  bordered?: boolean;
-  showHeader?: boolean;
-  showCaption?: boolean;
-  // Orientation is uncontrolled (local state) by default -- SongTabs.tsx's
-  // bordered card owns it itself, toggled from its own row. /studio passes
-  // both of these down from StudioTabs so the toggle button can live next to
-  // "Note sound" in DetailToolbar instead -- see StudioTabs.tsx.
-  highOnTop?: boolean;
-  onToggleHighOnTop?: () => void;
+  highOnTop: boolean;
 }) {
   const nStrings = tuning.length;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -310,13 +232,6 @@ export function SheetDiagram({
   // notes reach the same right edge as the toolbar -- see the fullLineStepWidth
   // calc below.
   const [containerWidth, setContainerWidth] = useState(0);
-  // Thin e on top by default, matching FretboardDiagram's own default -- see
-  // SheetDiagram.RULES.md rule 4 (now a real toggle, not a fixed convention).
-  const [localHighOnTop, setLocalHighOnTop] = useState(true);
-  const isOrientationControlled = highOnTopProp !== undefined;
-  const highOnTop = isOrientationControlled ? highOnTopProp : localHighOnTop;
-  const toggleHighOnTop = isOrientationControlled ? onToggleHighOnTopProp! : () => setLocalHighOnTop((v) => !v);
-
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -339,28 +254,8 @@ export function SheetDiagram({
   const fullLineStepWidth = containerWidth > 0 ? (containerWidth - PAD_LEFT - PAD_RIGHT) / stepsPerLine : STEP_WIDTH;
 
   return (
-    <div
-      className={bordered ? "rounded-lg border p-5" : ""}
-      style={
-        bordered
-          ? {
-              borderColor: "color-mix(in srgb, var(--foreground) 15%, transparent)",
-              background: "var(--background)",
-              color: "var(--foreground)",
-            }
-          : { color: "var(--foreground)" }
-      }
-    >
-      <SheetControls
-        showHeader={showHeader}
-        tempoBpm={tempoBpm}
-        highOnTop={highOnTop}
-        onToggleHighOnTop={toggleHighOnTop}
-        showOrientationToggle={!isOrientationControlled}
-        loopRange={loopRange}
-        onClearLoop={() => onSetLoopRange?.(null)}
-      />
-
+    // pt-4: the space above the first system.
+    <div className="pt-4" style={{ color: "var(--foreground)" }}>
       <div ref={containerRef} className="overflow-x-auto">
         <div className="flex flex-col gap-20">
           {systems.map((sys, sysIdx) => {
@@ -385,13 +280,6 @@ export function SheetDiagram({
           })}
         </div>
       </div>
-
-      {showCaption && (
-        <p className="text-xs mt-4" style={{ opacity: 0.45 }}>
-          Notes only, in playback order — no rhythm or timing shown yet. See SheetDiagram.RULES.md for what&apos;s not
-          built.
-        </p>
-      )}
     </div>
   );
 }
