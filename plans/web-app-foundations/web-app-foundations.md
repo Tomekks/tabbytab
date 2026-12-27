@@ -46,6 +46,10 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - Extras included: leftover code, sometimes-failing tests, error page, light-mode flash.
 - Three pull requests, each merged by the owner.
 
+## Decisions (owner, 2026-12-27, part 1)
+- Code-checking and database tools still show warnings in plain `npm audit` (14, 1 critical that only affects Windows). Left as they are; they are not part of the live site.
+- The old song stays on screen until the next one loads, and a loop dragged in that moment is dropped. Left as it is.
+
 ## Error page wording (owner, 2026-12-27)
 Title: "This page isn't loading". Text: "Try again in a moment." Button: "Try again".
 
