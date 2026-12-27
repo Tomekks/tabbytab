@@ -289,6 +289,14 @@ async function dragLoopOnFirstStaff(page: Page): Promise<string> {
   return text!;
 }
 
+// The previous song stays on screen while the next one loads, and it shows
+// "Loop: none" too, so wait for Friction's own title before dragging.
+async function openFriction(page: Page): Promise<void> {
+  await page.getByRole("navigation", { name: "Songs" }).getByRole("link", { name: /Friction/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Friction" })).toBeVisible();
+  await expectEmptyPill(page);
+}
+
 async function expectEmptyPill(page: Page): Promise<void> {
   await expect(page.getByText("Loop: none", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /Loop/ })).toHaveCount(0);
@@ -315,8 +323,7 @@ test.describe("spec 2 loop pill", () => {
     await gotoReady(page, "/");
 
     // Longest song per quoted DB evidence (Friction, 1343 notes) -- room to drag.
-    await page.getByRole("navigation", { name: "Songs" }).getByRole("link", { name: /Friction/ }).click();
-    await expect(page.getByText("Loop: none", { exact: true })).toBeVisible();
+    await openFriction(page);
 
     const pillText = await dragLoopOnFirstStaff(page);
 
@@ -343,8 +350,7 @@ test.describe("spec 2 loop pill", () => {
     const { errors } = collectConsoleErrors(page);
     await gotoReady(page, "/");
 
-    await page.getByRole("navigation", { name: "Songs" }).getByRole("link", { name: /Friction/ }).click();
-    await expect(page.getByText("Loop: none", { exact: true })).toBeVisible();
+    await openFriction(page);
     const setPillText = await dragLoopOnFirstStaff(page);
 
     // Re-amended (2026-09-25 IconButton migration): desktop now shares one

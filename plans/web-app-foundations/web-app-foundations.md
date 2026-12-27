@@ -8,7 +8,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 
 ### Part 1: security update (own pull request, live first)
 - [x] 1.1 Update `next` and `eslint-config-next` to 16.5.3 or newer 16.x; update `sharp`, `ws`, `semver`, `source-map-js` inside the lockfile. No forced major updates. Done when `npm audit --omit=dev` shows 0 high and 0 critical, and anything left is listed here. Result (2026-12-27): `next` 16.5.3; `npm audit --omit=dev` shows 0 of any level, nothing left
-- [ ] 1.2 Fix the two sometimes-failing browser tests (see Notes). Done when the whole browser suite passes 3 times in a row with 4 workers
+- [x] 1.2 Fix the two sometimes-failing browser tests (see Notes). Done when the whole browser suite passes 3 times in a row with 4 workers
 - [ ] 1.3 Open the pull request; the owner checks the preview and merges. Say which open Dependabot pull requests it makes unnecessary (likely sharp #5, ws #3); the owner closes them
 
 ### Part 2: lighter Fretboard (own pull request)
@@ -55,7 +55,7 @@ Title: "This page isn't loading". Text: "Try again in a moment." Button: "Try ag
 - How exercise data gets from noodler to TabbyTab.
 
 ## Notes
-- Failing tests, likely cause, not proven: after clicking Friction the tests wait for "Loop: none", which the previous song already shows. The drag can land on the old song and be lost when Friction arrives. First reproduce, then wait for Friction's own title before dragging. If the app itself loses the loop, fix the app.
+- Failing tests, cause proven and fixed (2026-12-27): the old song stays on screen while the next loads and also shows "Loop: none", so the drag landed on it and was dropped when Friction arrived. The tests now wait for Friction's title. The app keeps a loop drawn on the song it belongs to, so no app change.
 - `perf.mjs` and `pw.config.ts` are kept in `.context/` (not in git; both assume port 3117). `pw.config.ts` there needs `testDir: "../e2e"`. Server: `npx next start -H 127.0.0.1 -p 3117`.
 - Speed before: Fretboard 108.9 ms and Sheet 24.4 ms per step at 4x slowdown.
 - `useThemeMode` starts dark on purpose, so server and browser agree. An early script must keep that agreement; the theme button must also show the right icon.
