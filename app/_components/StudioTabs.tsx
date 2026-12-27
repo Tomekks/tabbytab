@@ -7,14 +7,12 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { DetailToolbar } from "./DetailToolbar";
 import { DiagramViewport } from "./DiagramViewport";
+import { VIEWS, type Tab } from "./views";
 import { useMetronome } from "@/hooks/useMetronome";
 import { useNoteSound } from "@/hooks/useNoteSound";
 import { fretToMidi, groupNotesByStep, getStepOnsetTimes, type TimedNote } from "@/lib/tabNotation";
 import { matchTransportShortcut, shouldHandleKey } from "@/lib/keyboardShortcuts";
 import { trackEvent } from "@/lib/analytics";
-
-export const TABS = ["Sheet", "Fretboard", "Ascii"] as const;
-export type Tab = (typeof TABS)[number];
 
 const ORIENTATION_KEY = "tabbytab:orientation";
 
@@ -50,7 +48,7 @@ export function StudioTabs({
   tempoBpm: number;
   asciiTab: string;
 }) {
-  const [active, setActive] = useState<Tab>("Sheet");
+  const [active, setActive] = useState<Tab>(VIEWS[0].name);
   const steps = useMemo(() => groupNotesByStep(notes), [notes]);
   const stepCount = steps.length;
   const stepTimes = useMemo(() => getStepOnsetTimes(notes), [notes]);

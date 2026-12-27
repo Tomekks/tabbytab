@@ -18,7 +18,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - [x] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges. Result (2026-12-27): merged as #8 (`516af12`); putting it live is the owner's step
 
 ### Part 3: space for sections (own pull request)
-- [ ] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other in a circle. Adding a view means one new component and one list entry
+- [x] 3.1 One list of views (name and what to draw) in its own file. `StudioTabs`, `DetailToolbar` and `DiagramViewport` read it and no longer import each other in a circle. Adding a view means one new component and one list entry. Result (2026-12-27): the list is `app/_components/views.ts`; verify passes, browser tests 47 of 47, pictures unchanged
 - [ ] 3.2 Move the single-fretboard drawing out of `FretboardDiagram` into its own component that knows nothing about songs, steps or playback, so Exercises can reuse it
 - [ ] 3.3 Put song-only files in one folder and shared page-frame files in another. The top bar receives its list button label and shortcut hints instead of assuming songs; the label stays "Songs"
 - [ ] 3.4 Move Songs to `/songs`. `/` forwards there, keeping `?song=`; `/songs/<id>` and `/studio` land on the right song or list in one step. Song links in the sidebar use the new address. Browser tests cover every old address
@@ -72,3 +72,4 @@ Title: "This page isn't loading". Text: "Try again in a moment." Button: "Try ag
 - 3.6: in Next.js 16.5 the error page receives `error` and `retry` (`file-conventions/error.md`).
 - 3.7: use an early script in `<head>` plus `suppressHydrationWarning` on `<html>` (`guides/preventing-flash-before-hydration.md`). `useThemeMode` writes its "dark" starting value to the page and to storage on mount; that must not overwrite the early script's choice.
 - The dark-theme test in `e2e/theme-toggle.spec.ts` looks for buttons "Light mode" and "Dark mode"; the real labels are "Switch to light mode" and "Switch to dark mode" (matches by part of the name).
+- Picture checks: `.context/tmp/shots.mjs <dir>` then `.context/tmp/diff.mjs <before> <after>`; "before" set for part 3 is `.context/tmp/before`. Differences of 1-2 shades in the light pictures come and go between runs of the same build.
