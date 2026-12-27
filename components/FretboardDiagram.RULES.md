@@ -8,6 +8,10 @@ separately from `app/STATUS.md`. Implementation lives in `app/lib/fretboard.ts`
 
 ## Current rules
 
+`Fretboard.tsx` draws one fretboard and knows nothing about songs, steps or
+playback, so other sections can reuse it (rules 1-3, 6). `FretboardDiagram.tsx`
+puts one per step and adds the card, highlight, loop wash and scrolling.
+
 1. **A segment's fret window is `FIXED_CELLS` (4) wide for the common case
    (2026-09-10) — uniform, not tight-fit.** Reopened from the earlier
    "exactly the fretted span, no padding" rule (see `docs/decisions/

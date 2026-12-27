@@ -19,20 +19,12 @@
 // the page around it.
 
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
-import { getStepWindow } from "@/lib/fretboard";
-import { getDisplayRow, groupNotesByStep, pitchClassName, stringThickness, type TimedNote } from "@/lib/tabNotation";
+import { Fretboard } from "./Fretboard";
+import { groupNotesByStep, type TimedNote } from "@/lib/tabNotation";
 import type { LoopRange } from "@/hooks/useMetronome";
-
-const FRET_WIDTH = 26;
-const STRING_GAP = 13;
-const PAD_LEFT = 14;
-const OPEN_GAP = 12;
-const PAD_TOP = 16;
-const PAD_BOTTOM = 6;
 
 const Segment = memo(function Segment({
   notes,
-  nStrings,
   tuning,
   highOnTop,
   active,
@@ -41,7 +33,6 @@ const Segment = memo(function Segment({
   segmentRef,
 }: {
   notes: { string: number; fret: number }[];
-  nStrings: number;
   tuning: number[];
   highOnTop: boolean;
   active: boolean;
@@ -49,20 +40,6 @@ const Segment = memo(function Segment({
   stepIndex: number;
   segmentRef: (node: HTMLDivElement | null) => void;
 }) {
-  // Uniform fixed-width window -- see FretboardDiagram.RULES.md rule 1.
-  const { start, end } = getStepWindow(notes.map((n) => n.fret));
-  const cellCount = end - start + 1;
-
-  const nutX = PAD_LEFT + OPEN_GAP;
-  const gridWidth = cellCount * FRET_WIDTH;
-  const width = nutX + gridWidth + 10;
-  const height = PAD_TOP + (nStrings - 1) * STRING_GAP + PAD_BOTTOM;
-
-  const yForString = (stringIndex: number) => PAD_TOP + getDisplayRow(stringIndex, nStrings, highOnTop) * STRING_GAP;
-  // fret f (>= start) maps to cell index (f - start); the nut itself is only
-  // drawn if the window actually starts at fret 1 (i.e. includes the neck's edge).
-  const xForFret = (fret: number) => nutX + (fret - start + 0.5) * FRET_WIDTH;
-
   return (
     <div
       ref={segmentRef}
@@ -75,102 +52,7 @@ const Segment = memo(function Segment({
         boxShadow: active ? "inset 0 0 0 2px var(--color-playback-active)" : undefined,
       }}
     >
-      <svg width={width} height={height} data-testid="tab-diagram">
-        {/* nut, only when this window actually touches the top of the neck */}
-        {start === 1 && (
-          <line
-            x1={nutX}
-            x2={nutX}
-            y1={PAD_TOP}
-            y2={PAD_TOP + (nStrings - 1) * STRING_GAP}
-            stroke="var(--foreground)"
-            strokeOpacity={0.7}
-            strokeWidth={2.5}
-          />
-        )}
-
-        {/* fret lines */}
-        {Array.from({ length: cellCount + 1 }, (_, i) => (
-          <line
-            key={i}
-            x1={nutX + i * FRET_WIDTH}
-            x2={nutX + i * FRET_WIDTH}
-            y1={PAD_TOP}
-            y2={PAD_TOP + (nStrings - 1) * STRING_GAP}
-            stroke="var(--foreground)"
-            strokeOpacity={0.12}
-            strokeWidth={1}
-          />
-        ))}
-
-        {/* fret number labels */}
-        {Array.from({ length: cellCount }, (_, i) => start + i).map((f) => (
-          <text
-            key={f}
-            x={xForFret(f)}
-            y={PAD_TOP - 6}
-            textAnchor="middle"
-            fontSize={8}
-            fill="var(--foreground)"
-            fillOpacity={0.55}
-          >
-            {f}
-          </text>
-        ))}
-
-        {/* strings -- e/B/G tied at the thinnest, D/A/E stepping up, like a real set */}
-        {tuning.map((_, i) => (
-          <line
-            key={i}
-            x1={nutX - OPEN_GAP + 6}
-            x2={nutX + gridWidth}
-            y1={yForString(i)}
-            y2={yForString(i)}
-            stroke="var(--foreground)"
-            strokeOpacity={0.4}
-            strokeWidth={stringThickness(i, nStrings)}
-          />
-        ))}
-
-        {/* string labels -- lowercase only the highest string, matching renderAsciiTab.ts */}
-        {tuning.map((midi, i) => {
-          const name = pitchClassName(midi);
-          return (
-            <text
-              key={i}
-              x={PAD_LEFT - 5}
-              y={yForString(i) + 3}
-              textAnchor="end"
-              fontSize={9}
-              fontFamily="monospace"
-              fill="var(--foreground)"
-              fillOpacity={0.55}
-            >
-              {i === nStrings - 1 ? name.toLowerCase() : name}
-            </text>
-          );
-        })}
-
-        {/* the note(s) played in this step -- no fret number inside the dot,
-            the column header above already says which fret this is
-            (RULES.md rule 3); the dot's position within the segment is the
-            only place that matters now that segments are tightly fit. */}
-        {notes.map(({ string, fret }, i) =>
-          fret === 0 ? (
-            <circle
-              key={i}
-              cx={nutX - OPEN_GAP / 2 - 1}
-              cy={yForString(string)}
-              r={4.5}
-              fill="var(--background)"
-              stroke="var(--foreground)"
-              strokeWidth={1.6}
-            />
-          ) : (
-            <circle key={i} cx={xForFret(fret)} cy={yForString(string)} r={5.5} fill="var(--foreground)" />
-          )
-        )}
-      </svg>
+      <Fretboard notes={notes} tuning={tuning} highOnTop={highOnTop} />
     </div>
   );
 });
@@ -188,7 +70,6 @@ export function FretboardDiagram({
   loopRange?: LoopRange | null;
   highOnTop: boolean;
 }) {
-  const nStrings = tuning.length;
   // Memoized together with Segment: the same note arrays every render, so only
   // the segments whose highlight or loop state changed redraw.
   const steps = useMemo(() => groupNotesByStep(notes), [notes]);
@@ -215,7 +96,6 @@ export function FretboardDiagram({
           <Segment
             key={i}
             notes={step}
-            nStrings={nStrings}
             tuning={tuning}
             highOnTop={highOnTop}
             active={i === currentStep}
