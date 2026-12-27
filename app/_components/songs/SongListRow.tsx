@@ -17,14 +17,7 @@ export function SongListRow({ song, isSelected }: { song: SongListItem; isSelect
   return (
     <li>
       <TrackedLink
-        // Direct to "/" with the song as a query param -- not "/studio" (that's
-        // now just a redirect stub for old links, see app/studio/page.tsx). Two
-        // real bugs this fixes at once: (1) the extra client-side hop through
-        // /studio's bare, unthemed redirect page briefly showed the root dark-
-        // mode background before bouncing back to "/", visible as a jarring
-        // dark flash on a slow connection; (2) the address bar now genuinely
-        // reflects the selected song instead of round-tripping through /studio.
-        href={{ pathname: "/", query: { song: song.id } }}
+        href={{ pathname: "/songs", query: { song: song.id } }}
         aria-current={isSelected ? "true" : undefined}
         event="select-song"
         eventData={{ song: song.title, songId: song.id }}

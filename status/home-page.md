@@ -1,4 +1,4 @@
-# Home page (`/`) — current state
+# Songs page (`/songs`) — current state
 
 Part of `status/`. Written in the old repo: `docs/…`, `app/…` and `archive/…` paths below refer to the archive repo `Music-tab-processor`.
 
@@ -6,7 +6,8 @@ Single-page UI: song-list sidebar + detail pane (Sheet/Fretboard/Ascii tabs, a
 metronome mounted across all three, Spotify-backed cover art/artist that
 degrades gracefully when a song has no match). Replaced an earlier two-page UI
 (`/`, `/songs/[id]`) on 2026-09-10 — archived at `archive/v0.1-web-ui/` (git tag
-`v0.1`); both old addresses now redirect to `/`. Full milestone-by-milestone
+`v0.1`); the page moved from `/` to `/songs` on 2026-12-27.
+`/`, `/studio` and `/songs/<id>` forward to it (`next.config.ts`). Full milestone-by-milestone
 build history lives in git (`git log --oneline -- app/app/page.tsx
 app/app/_components`), not here.
 
