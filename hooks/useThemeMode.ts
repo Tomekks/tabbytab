@@ -1,35 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { THEME_STORAGE_KEY } from "../lib/themeScript";
 
 export type ThemeMode = "light" | "dark";
 
-const STORAGE_KEY = "guitar-tabs-theme";
+// The theme lives on <html data-theme>, set before the first paint by THEME_SCRIPT.
+function subscribe(onChange: () => void): () => void {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
 
-function systemPreference(): ThemeMode {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function readTheme(): ThemeMode {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function toggle(): void {
+  const next: ThemeMode = readTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    // Storage blocked: the choice lasts until reload.
+  }
 }
 
 export function useThemeMode(): { mode: ThemeMode; toggle: () => void } {
-  // Seeded "dark" so server and first client render agree (no hydration
-  // mismatch) -- corrected to the real stored/system value client-only,
-  // immediately after mount. One unavoidable flash on first paint for a
-  // light-mode user; accepted, no SSR cookie plumbing for this hobby project.
-  const [mode, setMode] = useState<ThemeMode>("dark");
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    // Mount-correction, not derived state: the "dark" seed keeps SSR and first
-    // client render identical (no hydration mismatch); this corrects to the real
-    // stored/system value immediately after mount. The only alternative (reading
-    // window in the useState initializer) renders different HTML on the client
-    // than the server sent — strictly worse. Accepted one-time flash, same as spec.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMode(stored === "light" || stored === "dark" ? stored : systemPreference());
-  }, []);
-  useEffect(() => {
-    document.documentElement.dataset.theme = mode;
-    window.localStorage.setItem(STORAGE_KEY, mode);
-  }, [mode]);
-  const toggle = () => setMode((prev) => (prev === "dark" ? "light" : "dark")); // pure updater
+  // The server snapshot is "dark"; React re-renders with the real value right after hydration.
+  const mode = useSyncExternalStore(subscribe, readTheme, (): ThemeMode => "dark");
   return { mode, toggle };
 }
