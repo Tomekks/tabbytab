@@ -12,9 +12,9 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - [x] 1.3 Open the pull request; the owner checks the preview and merges. Say which open Dependabot pull requests it makes unnecessary (likely sharp #5, ws #3); the owner closes them. Result (2026-12-27): merged as #7 and live; #5 and #3 are not needed any more
 
 ### Part 2: lighter Fretboard (own pull request)
-- [ ] 2.1 Remove leftovers of the retired `SongTabs` from `SheetDiagram` and `FretboardDiagram`: `bordered`, `showHeader`, `showCaption`, the local orientation fallback and the in-view toggle. Update both RULES files. Nothing visible changes
-- [ ] 2.2 Fretboard redraws only fretboards whose highlight or loop state changed: group notes once per song, make `Segment` memoized, give it a stable ref callback. Auto-scroll keeps working
-- [ ] 2.3 Measure with `perf.mjs` (see Notes). Pass: Fretboard under 25 ms per step at 4x slowdown, and no long tasks in 4 s of playback. If it misses, stop and ask the owner; do not start skipping off-screen fretboards
+- [x] 2.1 Remove leftovers of the retired `SongTabs` from `SheetDiagram` and `FretboardDiagram`: `bordered`, `showHeader`, `showCaption`, the local orientation fallback and the in-view toggle. Update both RULES files. Nothing visible changes
+- [x] 2.2 Fretboard redraws only fretboards whose highlight or loop state changed: group notes once per song, make `Segment` memoized, give it a stable ref callback. Auto-scroll keeps working
+- [x] 2.3 Measure with `perf.mjs` (see Notes). Pass: Fretboard under 25 ms per step at 4x slowdown, and no long tasks in 4 s of playback. If it misses, stop and ask the owner; do not start skipping off-screen fretboards. Result (2026-12-27): 32 ms per step (was 109.9 the same day; Sheet 25.5), 0 long tasks in playback (was 23). Missed the 25 ms target; the owner accepted it
 - [ ] 2.4 Open the pull request; the owner plays Friction on Fretboard in the preview and merges
 
 ### Part 3: space for sections (own pull request)
@@ -40,6 +40,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - Fretboard: redraw only what changed. As light as Sheet is good enough.
 - Exercises: its own section with its own list, page and address, beside Songs. Same look, shared buttons, colours and fretboard drawing, but its own player, because noodler follows a video and songs follow a timer.
 - Exercises becomes the first screen (`/`) on the day it opens for everyone. Until then `/` leads to Songs, and there is no coming-soon page.
+- Fretboard at 32 ms per step is accepted; no further drawing changes and no skipping of off-screen fretboards (2026-12-27).
 - One string-order setting for both sections. Tempo, loop and sound stay separate.
 - Computer first: tested fully at 1280 px. At phone size (375 px) everything must fit and work, with no special layout.
 - This plan only prepares the space. No Exercises link or page is shown. Moving noodler in gets its own plan.
