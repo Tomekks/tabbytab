@@ -1,8 +1,8 @@
 NOW web-app-foundations
-branch: Tomekks/web-app-performance-and-architecture-evaluation
-last commit: 1ed4155 plans: web-app foundations, part 1 decisions
-changed: e2e/critique-fixes.spec.ts, package-lock.json, package.json, plans/web-app-evaluation/web-app-evaluation.md, plans/web-app-evaluation/web-app-evaluation.now.md, plans/web-app-foundations/web-app-foundations.md (+1 more)
-next task: - [ ] 1.3 Open the pull request; the owner checks the preview and merges. Say which open Dependabot pull requests it makes unnecessary (likely sharp #5, ws #3);
-next action: Owner pushes and opens the part 1 pull request (text in .context/pr-part1.md), then merges and deploys; once the PR exists, link it in Conductor and tick 1.3. Stop after part 1
-gotcha: git push is denied for agents here: hand the owner the command
-gotcha: Owner asked for part 1 only and no merge by the agent
+branch: Tomekks/web-app-lighter-fretboard
+last commit: 0831474 plans: web-app foundations, part 1 live
+changed: plans/web-app-foundations/web-app-foundations.md
+next task: - [ ] 2.1 Remove leftovers of the retired `SongTabs` from `SheetDiagram` and `FretboardDiagram`: `bordered`, `showHeader`, `showCaption`, the local orientation 
+next action: Task 2.1: remove the SongTabs leftovers from SheetDiagram and FretboardDiagram, then 2.2 to 2.4. Part 2 only, own pull request, no merge
+gotcha: Part 1 is merged (#7) and live; owner said continue. git push is denied for agents: hand the owner the command
+gotcha: Main checkout has 2 unpublished commits: deploy only from a clean copy of origin/main
