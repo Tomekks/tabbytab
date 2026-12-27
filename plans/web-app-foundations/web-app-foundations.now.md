@@ -1,8 +1,8 @@
 NOW web-app-foundations
 branch: Tomekks/web-app-space-for-sections
-last commit: 795a8fa Error page with a retry button
-changed: app/_components/AppHeader.tsx, app/_components/DiagramViewport.tsx, app/_components/shell/AppHeader.tsx, app/_components/shell/DrawerContext.tsx, app/_components/shell/KeyboardShortcutsHint.tsx, app/_components/shell/StudioShell.tsx (+33 more)
-next task: - [ ] 3.7 No dark flash for light mode: set the theme before the first paint. Browser test: with a light system setting, the first painted theme is light; no co
-next action: Task 3.7: early theme script in <head> so light mode never flashes dark, with the browser test; see the 3.7 notes in the plan. Then 3.8 opens the part 3 pull request
-gotcha: never merge or push to main; the owner merges part 3 as one PR (chose 'Not yet' after 3.1, 3.2, 3.5 and 3.6)
-gotcha: picture checks: 'Sheet-loop 1280' can differ on 32 pixels around one note number between runs; not a real change
+last commit: bbe395a plans: web-app-foundations 3.7 done, 3.8 waits for push
+changed: app/_components/AppHeader.tsx, app/_components/DiagramViewport.tsx, app/_components/shell/AppHeader.tsx, app/_components/shell/DrawerContext.tsx, app/_components/shell/KeyboardShortcutsHint.tsx, app/_components/shell/StudioShell.tsx (+36 more)
+next task: - [ ] 3.8 Open the pull request; the owner looks at the preview and merges
+next action: 3.8: the owner pushes the branch and opens the part 3 pull request (body in .context/pr-part3.md); then link it to the workspace and tick 3.8 once merged
+gotcha: never merge or push to main; the owner merges part 3 as one PR (chose 'Not yet' again after 3.7)
+gotcha: git push was denied for the agent: hand the owner the command, do not retry
