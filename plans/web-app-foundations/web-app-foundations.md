@@ -24,7 +24,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - [x] 3.4 Move Songs to `/songs`. `/` forwards there, keeping `?song=`; `/songs/<id>` and `/studio` land on the right song or list in one step. Song links in the sidebar use the new address. Browser tests cover every old address. Result (2026-12-27): the page is `app/songs/page.tsx`; old addresses forward once each from `next.config.ts` (temporary, so `/` can later be Exercises)
 - [x] 3.5 Use the shared note grouping in `renderTab.ts` instead of its own copy. Result (2026-12-27): same ASCII output as before on 2000 random note lists; verify:full passes, unit 69 of 69
 - [x] 3.6 Error page with a retry button, using the wording below. Checked by running with an unreachable database address. Result (2026-12-27): `app/error.tsx`; with an unreachable database it shows at 1280 and 375 px, light and dark, and the button asks the server again
-- [ ] 3.7 No dark flash for light mode: set the theme before the first paint. Browser test: with a light system setting, the first painted theme is light; no console errors
+- [x] 3.7 No dark flash for light mode: set the theme before the first paint. Browser test: with a light system setting, the first painted theme is light; no console errors. Result (2026-12-27): `lib/themeScript.ts` runs in `<head>`; `useThemeMode` reads the theme from `<html>` and no longer writes on load; verify:full passes, browser tests 57 of 57, pictures unchanged
 - [ ] 3.8 Open the pull request; the owner looks at the preview and merges
 
 ## Asking the owner
