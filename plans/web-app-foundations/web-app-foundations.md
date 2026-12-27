@@ -22,7 +22,7 @@ Make TabbyTab safe, smooth and ready for a second section (Exercises, from the n
 - [x] 3.2 Move the single-fretboard drawing out of `FretboardDiagram` into its own component that knows nothing about songs, steps or playback, so Exercises can reuse it
 - [x] 3.3 Put song-only files in one folder and shared page-frame files in another. The top bar receives its list button label and shortcut hints instead of assuming songs; the label stays "Songs". Result (2026-12-27): `app/_components/songs/` and `app/_components/shell/`; the page passes the label and hints to the top bar; verify passes, browser tests 47 of 47, pictures unchanged
 - [x] 3.4 Move Songs to `/songs`. `/` forwards there, keeping `?song=`; `/songs/<id>` and `/studio` land on the right song or list in one step. Song links in the sidebar use the new address. Browser tests cover every old address. Result (2026-12-27): the page is `app/songs/page.tsx`; old addresses forward once each from `next.config.ts` (temporary, so `/` can later be Exercises)
-- [ ] 3.5 Use the shared note grouping in `renderTab.ts` instead of its own copy
+- [x] 3.5 Use the shared note grouping in `renderTab.ts` instead of its own copy. Result (2026-12-27): same ASCII output as before on 2000 random note lists; verify:full passes, unit 69 of 69
 - [ ] 3.6 Error page with a retry button, using the wording below. Checked by running with an unreachable database address
 - [ ] 3.7 No dark flash for light mode: set the theme before the first paint. Browser test: with a light system setting, the first painted theme is light; no console errors
 - [ ] 3.8 Open the pull request; the owner looks at the preview and merges
