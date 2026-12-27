@@ -38,19 +38,11 @@ reopening that decision, not just adding a display mode.
    open notes) — deliberate, not an inconsistency: Sheet has no "outside the
    grid" concept the way a fretboard neck does, so a uniform "always show
    the number" reads more like real tab notation.
-4. **Thin-e/thick-E toggle (2026-09-10), same as `FretboardDiagram`.**
-   Defaults to thin-e-on-top, same as Fretboard's default. Own `useState`
-   inside `SheetDiagram` (not lifted to a parent — no other component needs
-   this preference), but the button itself is
-   `components/StringOrientationToggle.tsx`, shared verbatim with
-   `FretboardDiagram` so both views' identical control can't visually drift
-   apart. The toggle is independent of `showHeader`: even when a caller
-   hides the "Sheet"/tempo header row (its own song header already shows
-   tempo), the flip button still renders on its own in that row, since it's
-   a real per-view control, not decoration.
-5. **Tempo is shown once, at the top of the whole component** (not per
-   system) — matches how a real tempo marking appears once at the start of
-   a piece, not repeated on every line.
+4. **Thin-e/thick-E orientation comes from `StudioTabs`** as `highOnTop`,
+   the same value `FretboardDiagram` gets (default thin-e-on-top). The flip
+   button lives in `DetailToolbar`, not in this view.
+5. **No card, header or caption, and no tempo.** The view draws the systems
+   only; the song header above it shows the tempo once.
 6. **Colors come from the real design-system tokens**
    (`var(--background)`/`var(--foreground)` from `app/app/globals.css`), not
    hardcoded. `FretboardDiagram` now does too (2026-09-10) — this was the

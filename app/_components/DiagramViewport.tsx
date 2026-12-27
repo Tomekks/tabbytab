@@ -12,28 +12,23 @@ export function DiagramViewport({
   active,
   notes,
   tuning,
-  tempoBpm,
   asciiTab,
   currentStep,
   loopRange,
   onSetLoopRange,
   highOnTop,
-  onToggleHighOnTop,
 }: {
   active: Tab;
   notes: TimedNote[];
   tuning: number[];
-  tempoBpm: number;
   asciiTab: string;
   currentStep: number | null;
   // Loop-range drag-select (2026-09-10) is Sheet-only for now, same as the
   // playhead -- see SheetDiagram.RULES.md rule 10.
   loopRange: LoopRange | null;
   onSetLoopRange: (range: LoopRange | null) => void;
-  // Owned by StudioTabs so the toggle button renders in DetailToolbar next
-  // to "Note sound" instead of inside the Sheet view -- see SheetDiagram.tsx.
+  // Owned by StudioTabs, which puts the flip control in DetailToolbar.
   highOnTop: boolean;
-  onToggleHighOnTop: () => void;
 }) {
   return (
     <div className="flex-1 min-h-0 overflow-y-auto px-8 py-6">
@@ -41,15 +36,10 @@ export function DiagramViewport({
         <SheetDiagram
           notes={notes}
           tuning={tuning}
-          tempoBpm={tempoBpm}
           currentStep={currentStep}
           loopRange={loopRange}
           onSetLoopRange={onSetLoopRange}
-          bordered={false}
-          showHeader={false}
-          showCaption={false}
           highOnTop={highOnTop}
-          onToggleHighOnTop={onToggleHighOnTop}
         />
       )}
       {active === "Fretboard" && (
@@ -58,11 +48,7 @@ export function DiagramViewport({
           tuning={tuning}
           currentStep={currentStep}
           loopRange={loopRange}
-          bordered={false}
-          showHeader={false}
-          showCaption={false}
           highOnTop={highOnTop}
-          onToggleHighOnTop={onToggleHighOnTop}
         />
       )}
       {active === "Ascii" && <AsciiView asciiTab={asciiTab} />}

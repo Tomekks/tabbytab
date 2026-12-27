@@ -56,12 +56,8 @@ export function StudioTabs({
   const stepTimes = useMemo(() => getStepOnsetTimes(notes), [notes]);
   const metronome = useMetronome(tempoBpm, stepCount, stepTimes);
   const [soundEnabled, setSoundEnabled] = useState(false); // beta, opt-in -- see MetronomeControls
-  // Lifted out of SheetDiagram so its toggle button can render next to "Note
-  // sound" in DetailToolbar instead of inside the Sheet view itself -- see
-  // SheetDiagram.tsx's highOnTop prop doc comment. Spec 7 made this a
-  // persisted global ("tabbytab:orientation", default thin-e-on-top) driving
-  // both diagrams from the toolbar's single control -- see DiagramViewport's
-  // FretboardDiagram wiring and FretboardDiagram's controlled fallback.
+  // A persisted global ("tabbytab:orientation", default thin-e-on-top) driving
+  // both diagrams from the toolbar's single control (spec 7).
   const highOnTop = useSyncExternalStore(subscribeOrientation, getOrientationSnapshot, getOrientationServerSnapshot);
   const toggleHighOnTop = () => {
     const next = !highOnTop;
@@ -160,13 +156,11 @@ export function StudioTabs({
         active={active}
         notes={notes}
         tuning={tuning}
-        tempoBpm={tempoBpm}
         asciiTab={asciiTab}
         currentStep={metronome.currentStep}
         loopRange={metronome.loopRange}
         onSetLoopRange={metronome.setLoopRange}
         highOnTop={highOnTop}
-        onToggleHighOnTop={toggleHighOnTop}
       />
     </div>
   );

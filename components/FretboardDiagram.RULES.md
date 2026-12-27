@@ -37,19 +37,9 @@ separately from `app/STATUS.md`. Implementation lives in `app/lib/fretboard.ts`
    the thinnest, D/A/E each a step thicker (`stringThickness` in
    `tabNotation.ts`, shared with `SheetDiagram`) — not a uniform gradient
    across all six.
-7. **The toggle button is a real bordered button, not subtle underlined
-   text (2026-09-09).** It was genuinely present and working before this —
-   confirmed in the DOM in both states — but easy to miss visually (small,
-   low-contrast, tucked in a corner). Reports of it having "disappeared"
-   were about discoverability, not an actual regression; fixed by making it
-   look like an actual control, matching the metronome's Play button. Now
-   `components/StringOrientationToggle.tsx`, shared verbatim with
-   `SheetDiagram` (2026-09-10) — both views need the identical control, so
-   there's exactly one implementation instead of two that could drift apart.
-   Spec 7 (2026-09-21) moved the single instance to `DetailToolbar` on every
-   tab (visible label exactly `Flip strings`); the in-view toggle here
-   renders only for the uncontrolled fallback (retired `SongTabs` card) —
-   see rule 10.
+7. **The flip control is not part of this view.** `DetailToolbar` renders the
+   single `Flip strings` button (`components/StringOrientationToggle.tsx`) on
+   every tab (spec 7, 2026-09-21) — see rule 10.
 8. **Colors come from the real design-system tokens (2026-09-10)** — same
    `var(--background)`/`var(--foreground)`/`border-border` as `SheetDiagram`
    and `AsciiView`, replacing hardcoded zinc/white. This is what actually
@@ -58,21 +48,13 @@ separately from `app/STATUS.md`. Implementation lives in `app/lib/fretboard.ts`
    two were separate problems that happened to be fixed at the same time.
    Also means this view finally adapts to dark mode, a gap called out here
    since the component existed.
-9. **`bordered`/`showHeader`/`showCaption` props (2026-09-10), mirroring
-   `SheetDiagram`'s own.** `DiagramViewport` opts out of all three for both
-   views, for the same reason in both cases: the song header above already
-   shows what a "Fretboard, in order" title or caption would repeat, and the
-   outer card is redundant once this is the only content in the tab's
-   scroll region.
+9. **No card, header or caption.** The view draws the segments only; the song
+   header above already says what a title or caption would repeat.
 10. **Orientation is a persisted global owned by `StudioTabs`, not per-view
     state (spec 7, 2026-09-21).** `localStorage "tabbytab:orientation"`
     (`"1"` = thin e on top, default; `"0"` = thick E on top) drives both
-    diagrams from the toolbar's single `Flip strings` control, which renders
-    on every tab; Ascii is unaffected. `FretboardDiagram` accepts optional
-    `highOnTop`/`onToggleHighOnTop` (mirroring `SheetDiagram`'s
-    `isOrientationControlled` pattern): when controlled the in-view toggle
-    is suppressed, when uncontrolled (retired `SongTabs` card, which passes
-    neither) local `useState(true)` renders exactly as today.
+    diagrams; Ascii is unaffected. `FretboardDiagram` takes `highOnTop` and
+    keeps no orientation of its own.
 
 11. **Playback state uses independent visual layers.** Every segment keeps the
     same `border` width; the active segment adds an inset
@@ -80,6 +62,11 @@ separately from `app/STATUS.md`. Implementation lives in `app/lib/fretboard.ts`
     inside the inclusive `loopRange` gets the tokenized loop wash. Both can be
     present at once. The active segment scrolls into the nearest visible area
     when playback selects it, including when the view mounts mid-playback.
+
+12. **Only changed segments redraw.** Notes are grouped once per song,
+    `Segment` is memoized, and all segments share one ref callback. Songs run
+    to hundreds of steps, so a new array or function passed per render makes
+    every playback step redraw the whole strip.
 
 ## Ideas raised, not yet decided
 

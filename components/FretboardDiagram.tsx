@@ -15,16 +15,13 @@
 // Styled through the real design-system tokens (2026-09-10, matching
 // SheetDiagram/AsciiView) rather than hardcoded zinc/white -- this used to be
 // the one view that didn't adapt to dark mode or match the other two tabs'
-// look. bordered/showHeader/showCaption mirror SheetDiagram's own props for
-// the same reason: a caller embedding this inside its own chrome (today,
-// DiagramViewport) can opt out of the redundant card/label exactly like it
-// already does for Sheet.
+// look. It draws the segments only: title, card and the flip control belong to
+// the page around it.
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { getStepWindow } from "@/lib/fretboard";
 import { getDisplayRow, groupNotesByStep, pitchClassName, stringThickness, type TimedNote } from "@/lib/tabNotation";
 import type { LoopRange } from "@/hooks/useMetronome";
-import { StringOrientationToggle } from "./StringOrientationToggle";
 
 const FRET_WIDTH = 26;
 const STRING_GAP = 13;
@@ -33,7 +30,7 @@ const OPEN_GAP = 12;
 const PAD_TOP = 16;
 const PAD_BOTTOM = 6;
 
-function Segment({
+const Segment = memo(function Segment({
   notes,
   nStrings,
   tuning,
@@ -176,79 +173,30 @@ function Segment({
       </svg>
     </div>
   );
-}
-
-// Extracted the same way SheetDiagram's own controls row was, so this
-// component's complexity stays low and the two views' header logic reads
-// the same way side by side.
-function FretboardControls({
-  showHeader,
-  highOnTop,
-  onToggleHighOnTop,
-  showToggle,
-}: {
-  showHeader: boolean;
-  highOnTop: boolean;
-  onToggleHighOnTop: () => void;
-  // False in /studio's controlled usage -- DetailToolbar owns the single
-  // control there (spec 7). Private to this file, mirroring SheetControls'
-  // own internal showOrientationToggle (not a public prop).
-  showToggle: boolean;
-}) {
-  return (
-    <div className="flex items-center justify-between mb-3">
-      {showHeader ? (
-        <h2 className="text-sm font-semibold" style={{ opacity: 0.8 }}>
-          Fretboard, in order
-        </h2>
-      ) : (
-        <span />
-      )}
-      {showToggle ? (
-        <StringOrientationToggle highOnTop={highOnTop} onToggle={onToggleHighOnTop} />
-      ) : (
-        <span />
-      )}
-    </div>
-  );
-}
+});
 
 export function FretboardDiagram({
   notes,
   tuning,
   currentStep = null,
   loopRange = null,
-  bordered = true,
-  showHeader = true,
-  showCaption = true,
-  highOnTop: highOnTopProp,
-  onToggleHighOnTop: onToggleHighOnTopProp,
+  highOnTop,
 }: {
   notes: TimedNote[];
   tuning: number[];
   currentStep?: number | null;
   loopRange?: LoopRange | null;
-  // Same meaning and same defaults as SheetDiagram's identical props -- see
-  // its doc comment. DiagramViewport opts out of all three for both views.
-  bordered?: boolean;
-  showHeader?: boolean;
-  showCaption?: boolean;
-  // Orientation is uncontrolled (local state) by default -- mirrors
-  // SheetDiagram's isOrientationControlled pattern. /studio passes both of
-  // these down from StudioTabs so the single toggle can live in
-  // DetailToolbar instead (spec 7); the retired SongTabs card passes
-  // neither and keeps its own toggle, exactly as today.
-  highOnTop?: boolean;
-  onToggleHighOnTop?: () => void;
+  highOnTop: boolean;
 }) {
-  const [localHighOnTop, setLocalHighOnTop] = useState(true); // thin e on top, matches SheetDiagram's default
-  const isOrientationControlled = highOnTopProp !== undefined;
-  const highOnTop = isOrientationControlled ? highOnTopProp : localHighOnTop;
-  const toggleHighOnTop = isOrientationControlled ? onToggleHighOnTopProp! : () => setLocalHighOnTop((v) => !v);
-
   const nStrings = tuning.length;
-  const steps = groupNotesByStep(notes);
+  // Memoized together with Segment: the same note arrays every render, so only
+  // the segments whose highlight or loop state changed redraw.
+  const steps = useMemo(() => groupNotesByStep(notes), [notes]);
   const segmentRefs = useRef<Array<HTMLDivElement | null>>([]);
+  // One ref callback for every segment, for the same reason.
+  const registerSegment = useCallback((node: HTMLDivElement | null) => {
+    if (node) segmentRefs.current[Number(node.dataset.stepIndex)] = node;
+  }, []);
 
   useEffect(() => {
     if (currentStep === null || currentStep < 0 || currentStep >= steps.length) return;
@@ -256,25 +204,8 @@ export function FretboardDiagram({
   }, [currentStep, steps.length]);
 
   return (
-    <div
-      className={bordered ? "rounded-lg border p-5" : ""}
-      style={
-        bordered
-          ? {
-              borderColor: "color-mix(in srgb, var(--foreground) 15%, transparent)",
-              background: "var(--background)",
-              color: "var(--foreground)",
-            }
-          : { color: "var(--foreground)" }
-      }
-    >
-      <FretboardControls
-        showHeader={showHeader}
-        highOnTop={highOnTop}
-        onToggleHighOnTop={toggleHighOnTop}
-        showToggle={!isOrientationControlled}
-      />
-
+    // pt-3: the space above the first row of segments.
+    <div className="pt-3" style={{ color: "var(--foreground)" }}>
       {/* Wraps onto multiple rows instead of horizontally scrolling -- each
           Segment is FIXED_CELLS-wide for the common case (see lib/fretboard.ts),
           so a plain flex-wrap keeps rows tidy without needing SheetDiagram's
@@ -290,19 +221,10 @@ export function FretboardDiagram({
             active={i === currentStep}
             looped={loopRange !== null && i >= loopRange.start && i <= loopRange.end}
             stepIndex={i}
-            segmentRef={(node) => {
-              segmentRefs.current[i] = node;
-            }}
+            segmentRef={registerSegment}
           />
         ))}
       </div>
-
-      {showCaption && (
-        <p className="text-xs mt-3" style={{ opacity: 0.45 }}>
-          One segment per step, left to right in playback order — same order as the tab above. A segment with more
-          than one dot is a chord (played together, not in sequence).
-        </p>
-      )}
     </div>
   );
 }
